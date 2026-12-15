@@ -231,7 +231,7 @@ function draw(shape,glaze,bg,h=1,speck=false,seed=1){
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
 const BG={bone:['#efe9e1','#d8cec2'],sand:['#e6d6bf','#c9b394'],slate:['#5c6166','#3e4246'],clay:['#c98a68','#a5694b'],sky:['#cfd8e3','#a9b6c6'],ink:['#2b2420','#1a1512'],rose:['#ead1c8','#cfaea2']};
-
+const HERO='hero.jpg';
 const WORKS=[
   {title:'Moon jar',kind:'Coil built, cobalt glaze',src:draw('moon','cobalt',BG.bone,1,false,1)},
   {title:'Speckled bowl',kind:'Pinched, oat glaze',src:draw('bowl','oat',BG.slate,.55,true,2)},
@@ -261,7 +261,7 @@ document.querySelectorAll('.tile').forEach(t=>reduce?t.classList.add('in'):tileI
 
 /* ---------- hero ---------- */
 let heroIdx=0;
-function setHero(i){heroIdx=i;$('#heroImg').src=WORKS[i].src;$('#heroImg').alt=WORKS[i].title;}
+function setHero(i){heroIdx=i;$('#heroImg').src=HERO;$('#heroImg').alt='Ceramics by Sanya';}
 function heroOn(){$('#hero').classList.add('on')}
 setHero(0);
 
@@ -308,7 +308,7 @@ function runIntro(){
     const cy=innerHeight/2;let best,bd=1e9;
     midCol.querySelectorAll('img').forEach(im=>{const r=im.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-cy);if(d<bd){bd=d;best=im}});
     const i=+best.dataset.i;setHero(i);
-    best.classList.add('pick');
+    best.classList.add('pick');best.src=HERO;
     intro.querySelectorAll('.col').forEach(c=>{const tr=getComputedStyle(c).transform;c.style.animation='none';c.style.transform=tr});
     intro.classList.add('focus');
     setTimeout(()=>{
