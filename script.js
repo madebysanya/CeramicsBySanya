@@ -54,7 +54,7 @@ function start(pool){
         fly.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).onfinish=()=>fly.remove();
       };
     },300);
-  },1000);
+  },1500);
 }
 
 /* ---------- lightbox ---------- */
