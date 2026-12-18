@@ -36,6 +36,8 @@ function start(pool){
     const imgs=Array.from({length:7},(_,k)=>`<img src="${pool[(k*3+c*5)%pool.length]}" alt="">`).join('');
     return `<div class="col">${imgs}${imgs}</div>`;
   }).join(''));
+  // TIMING (ms) — tweak these to taste
+  const STREAM=1800, ZOOM=1400;
   setTimeout(()=>{
     // pick the tile nearest the centre of the middle column and turn it into the hero
     let best,bd=1e9;
@@ -43,18 +45,21 @@ function start(pool){
     best.src=HERO;best.classList.add('pick');
     intro.querySelectorAll('.col').forEach(c=>{c.style.transform=getComputedStyle(c).transform;c.style.animation='none'});
     intro.classList.add('focus');
-    setTimeout(()=>{
-      const r=best.getBoundingClientRect(),fly=best.cloneNode();fly.id='fly';
-      document.body.append(fly);best.style.opacity=0;
-      fly.animate([
-        {left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'6px'},
-        {left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px',borderRadius:'0px'}
-      ],{duration:1000,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}).onfinish=()=>{
-        intro.remove();heroOn();document.body.style.overflow='';
-        fly.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).onfinish=()=>fly.remove();
-      };
-    },300);
-  },1500);
+    // full-screen hero, clipped to the tile, then the clip opens out to the whole screen
+    const r=best.getBoundingClientRect(),W=innerWidth,H=innerHeight;
+    const fly=document.createElement('img');fly.id='fly';fly.src=HERO;fly.alt='';
+    document.body.append(fly);
+    const ease='cubic-bezier(.65,0,.35,1)';
+    fly.animate([{opacity:0},{opacity:1}],{duration:250,fill:'forwards'});
+    fly.animate([
+      {clipPath:`inset(${r.top}px ${W-r.right}px ${H-r.bottom}px ${r.left}px round 6px)`,transform:'scale(1.06)'},
+      {clipPath:'inset(0px 0px 0px 0px round 0px)',transform:'scale(1)'}
+    ],{duration:ZOOM,easing:ease,fill:'forwards'}).onfinish=()=>{
+      heroOn();document.body.style.overflow='';
+      intro.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=()=>intro.remove();
+      fly.animate([{opacity:1},{opacity:0}],{duration:600,easing:'ease',fill:'forwards'}).onfinish=()=>fly.remove();
+    };
+  },STREAM);
 }
 
 /* ---------- lightbox ---------- */
