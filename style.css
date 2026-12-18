@@ -23,15 +23,15 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
 /* ============ INTRO (homepage animation) ============ */
 #intro{position:fixed;inset:0;z-index:60;background:var(--night);overflow:hidden;display:flex;gap:14px;justify-content:center;padding-inline:14px;transition:opacity .7s ease}
 #intro.gone{opacity:0;pointer-events:none}
-#intro .col{flex:0 0 clamp(150px,19vw,260px);display:flex;flex-direction:column;gap:14px;animation:up 9s linear infinite;will-change:transform}
+#intro .col{flex:0 0 clamp(150px,19vw,260px);display:flex;flex-direction:column;gap:14px;animation:up 6s linear infinite;will-change:transform}
 #intro .col:nth-child(even){animation-name:down}
-#intro .col:nth-child(1),#intro .col:nth-child(5){animation-duration:5s}
-#intro .col img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;transition:opacity .6s ease,transform .6s ease}
+#intro .col:nth-child(1),#intro .col:nth-child(5){animation-duration:4s}
+#intro .col img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;transition:opacity .3s ease,transform .3s ease}
 #intro.focus .col img:not(.pick){opacity:0;transform:scale(.94)}
 @keyframes up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 @keyframes down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 @media(max-width:700px){#intro .col:nth-child(1),#intro .col:nth-child(5){display:none}#intro .col{flex-basis:31vw}}
-#introName{position:absolute;inset:0 0 auto;z-index:2;margin:0;padding:clamp(22px,4vh,40px) 16px clamp(60px,10vh,110px);text-align:center;color:#fff;font-weight:700;font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.02em;background:linear-gradient(180deg,#14100dee 35%,#14100d00);animation:nameIn 1s ease both;transition:opacity .5s ease}
+#introName{position:absolute;inset:0 0 auto;z-index:2;margin:0;padding:clamp(22px,4vh,40px) 16px clamp(60px,10vh,110px);text-align:center;color:#fff;font-weight:700;font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.02em;background:linear-gradient(180deg,#14100dee 35%,#14100d00);animation:nameIn .6s ease both;transition:opacity .3s ease}
 #intro.focus #introName{opacity:0}
 @keyframes nameIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 #fly{position:fixed;z-index:70;object-fit:cover;border-radius:6px;pointer-events:none}
@@ -54,14 +54,11 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
 #grid h2{font-size:clamp(32px,5vw,52px)}
 #grid header p{margin:0;color:var(--soft)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(14px,2vw,26px)}
-.tile{all:unset;display:block;cursor:zoom-in;opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.tile{margin:0;cursor:zoom-in;opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .tile.in{opacity:1;transform:none}
-.tile .ph{overflow:hidden;border-radius:6px;background:var(--line)}
-.tile img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.tile:hover img,.tile:focus-visible img{transform:scale(1.045)}
+.tile img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--line)}
+.tile figcaption{margin-top:12px;font-weight:600}
 .tile:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
-.tile b{display:block;margin-top:12px;font-weight:600}
-.tile small{display:block;color:var(--soft);font-size:14px}
 
 /* ============ ABOUT + CONTACT PAGES ============ */
 .page{min-height:100svh;padding-top:120px;padding-bottom:80px}
