@@ -1,4 +1,5 @@
 {
+// Everything reads from index.html: the hero photo and the photos in the Work grid.
 const $=s=>document.querySelector(s);
 const heroImg=$('#heroImg');
 const HERO=heroImg.getAttribute('src');
@@ -24,11 +25,17 @@ const intro=$('#intro');
 function heroOn(){$('#hero').classList.add('on')}
 function runIntro(){
   const pool=[HERO,...works.map(w=>w.src)];
+  document.body.style.overflow='hidden';
+  // Wait until every photo is downloaded (max 8s) so the animation never shows blank tiles
+  const bar=$('#introBar');let n=0;
+  const loads=[...new Set(pool)].map(src=>{const im=new Image();im.src=src;return im.decode().catch(()=>{}).then(()=>{bar.style.width=(++n/new Set(pool).size*100)+'%'})});
+  Promise.race([Promise.all(loads),new Promise(r=>setTimeout(r,8000))]).then(()=>{bar.parentNode.remove();start(pool)});
+}
+function start(pool){
   intro.insertAdjacentHTML('afterbegin',Array.from({length:5},(_,c)=>{
     const imgs=Array.from({length:7},(_,k)=>`<img src="${pool[(k*3+c*5)%pool.length]}" alt="">`).join('');
     return `<div class="col">${imgs}${imgs}</div>`;
   }).join(''));
-  document.body.style.overflow='hidden';
   setTimeout(()=>{
     // pick the tile nearest the centre of the middle column and turn it into the hero
     let best,bd=1e9;
