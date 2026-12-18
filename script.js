@@ -1,29 +1,14 @@
 {
-/* ---------------------------------------------------------------
-   HERO  = the big photo the intro zooms into
-   WORKS = my pieces shown in the intro and the Work grid.
-   To add a piece, copy a line and change the file name and text.
-   `kind` is optional (e.g. 'Wheel thrown, celadon glaze').
----------------------------------------------------------------- */
-const HERO='hero.png';
-const WORKS=[
-  {title:'Mini vase',kind:'',src:'mini-vase.jpg'},
-];
-
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const heroImg=$('#heroImg');
+const HERO=heroImg.getAttribute('src');
+const tiles=[...document.querySelectorAll('.tile')];
+const works=tiles.map(t=>({src:t.querySelector('img').getAttribute('src'),title:t.querySelector('figcaption').textContent}));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- work grid ---------- */
-$('#tiles').innerHTML=WORKS.map((w,i)=>`<button class="tile" type="button" data-i="${i}" aria-label="View ${esc(w.title)}"><div class="ph"><img src="${esc(w.src)}" alt="${esc(w.title)}" loading="lazy"></div><b>${esc(w.title)}</b>${w.kind?`<small>${esc(w.kind)}</small>`:''}</button>`).join('');
-
-const tileIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=(+e.target.dataset.i%4)*70+'ms';e.target.classList.add('in');tileIO.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.tile').forEach(t=>reduce?t.classList.add('in'):tileIO.observe(t));
-
-/* ---------- hero ---------- */
-const heroImg=$('#heroImg');
-heroImg.src=HERO;
-function heroOn(){$('#hero').classList.add('on')}
+/* ---------- grid: fade tiles in on scroll, click to open ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}));
+tiles.forEach((t,i)=>{t.tabIndex=0;t.onclick=()=>openLb(i);t.onkeydown=e=>{if(e.key==='Enter')openLb(i)};reduce?t.classList.add('in'):io.observe(t)});
 
 /* ---------- nav turns solid after the hero ---------- */
 const nav=$('#nav');
@@ -32,58 +17,46 @@ function onScroll(){
   nav.classList.toggle('solid',y>h*.8);
   if(!reduce&&y<h)heroImg.style.transform=`scale(${1+y/h*.12}) translateY(${y*.25}px)`;
 }
-addEventListener('scroll',onScroll,{passive:true});
-onScroll();
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-/* ---------- intro: stream → focus → pan into hero ---------- */
+/* ---------- intro: hero + your work stream by, then zoom into the hero (about 2.6s) ---------- */
 const intro=$('#intro');
+function heroOn(){$('#hero').classList.add('on')}
 function runIntro(){
-  // 5 columns of 7 tiles each, cycling through WORKS (works with 1 piece or many)
-  const cols=Array.from({length:5},(_,c)=>{
-    const seq=Array.from({length:7},(_,k)=>(k*3+c*5)%WORKS.length);
-    const html=seq.map(i=>`<img src="${esc(WORKS[i].src)}" data-i="${i}" alt="">`).join('');
-    return `<div class="col">${html}${html}</div>`;
-  }).join('');
-  intro.insertAdjacentHTML('afterbegin',cols);
+  const pool=[HERO,...works.map(w=>w.src)];
+  intro.insertAdjacentHTML('afterbegin',Array.from({length:5},(_,c)=>{
+    const imgs=Array.from({length:7},(_,k)=>`<img src="${pool[(k*3+c*5)%pool.length]}" alt="">`).join('');
+    return `<div class="col">${imgs}${imgs}</div>`;
+  }).join(''));
   document.body.style.overflow='hidden';
-
-  // Timing (whole intro is under 3 seconds):
-  // 1s stream → 0.3s fade others → 1s zoom → 0.3s fade out
-  const pre=new Image();pre.src=HERO;
-  let heroReady=false;pre.decode().then(()=>heroReady=true).catch(()=>{});
-  setTimeout(focus,1000);
-
-  function focus(){
-    const midCol=intro.querySelectorAll('.col')[2];
-    const cy=innerHeight/2;let best,bd=1e9;
-    midCol.querySelectorAll('img').forEach(im=>{const r=im.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-cy);if(d<bd){bd=d;best=im}});
-    best.classList.add('pick');if(heroReady)best.src=HERO;
-    intro.querySelectorAll('.col').forEach(c=>{const tr=getComputedStyle(c).transform;c.style.animation='none';c.style.transform=tr});
+  setTimeout(()=>{
+    // pick the tile nearest the centre of the middle column and turn it into the hero
+    let best,bd=1e9;
+    intro.querySelectorAll('.col')[2].querySelectorAll('img').forEach(im=>{const r=im.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<bd){bd=d;best=im}});
+    best.src=HERO;best.classList.add('pick');
+    intro.querySelectorAll('.col').forEach(c=>{c.style.transform=getComputedStyle(c).transform;c.style.animation='none'});
     intro.classList.add('focus');
     setTimeout(()=>{
-      const r=best.getBoundingClientRect();
-      const fly=best.cloneNode();fly.id='fly';
-      Object.assign(fly.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+      const r=best.getBoundingClientRect(),fly=best.cloneNode();fly.id='fly';
       document.body.append(fly);best.style.opacity=0;
-      const a=fly.animate([
+      fly.animate([
         {left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'6px'},
         {left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px',borderRadius:'0px'}
-      ],{duration:1000,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
-      a.onfinish=()=>{intro.style.transition='none';intro.classList.add('gone');heroOn();document.body.style.overflow='';
-        fly.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).onfinish=()=>{fly.remove();intro.remove()}};
+      ],{duration:1000,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}).onfinish=()=>{
+        intro.remove();heroOn();document.body.style.overflow='';
+        fly.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).onfinish=()=>fly.remove();
+      };
     },300);
-  }
+  },1000);
 }
 
 /* ---------- lightbox ---------- */
-const lb=$('#lb');let cur=0,lastFocus=null;
-function show(i){cur=(i+WORKS.length)%WORKS.length;const w=WORKS[cur];$('#lbImg').src=w.src;$('#lbImg').alt=w.title;
-  $('#lbCap').innerHTML=`${esc(w.title)}<small>${w.kind?esc(w.kind)+' · ':''}${cur+1} of ${WORKS.length}</small>`}
-function openLb(i){lastFocus=document.activeElement;show(i);lb.classList.add('open');document.body.style.overflow='hidden';$('#lbX').focus()}
-function closeLb(){lb.classList.remove('open');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
-$('#tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)openLb(+t.dataset.i)});
+const lb=$('#lb');let cur=0;
+function show(i){cur=(i+works.length)%works.length;$('#lbImg').src=works[cur].src;$('#lbCap').textContent=works[cur].title}
+function openLb(i){show(i);lb.classList.add('open');document.body.style.overflow='hidden'}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow=''}
 $('#lbX').onclick=closeLb;$('#lbP').onclick=()=>show(cur-1);$('#lbN').onclick=()=>show(cur+1);
-lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+lb.onclick=e=>{if(e.target===lb)closeLb()};
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 
 /* ---------- start ---------- */
