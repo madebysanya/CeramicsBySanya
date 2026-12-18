@@ -37,7 +37,7 @@ function start(pool){
     return `<div class="col">${imgs}${imgs}</div>`;
   }).join(''));
   // TIMING (ms) — tweak these to taste
-  const STREAM=1800, ZOOM=1400;
+  const STREAM=1800, ZOOM=1600;
   setTimeout(()=>{
     // pick the tile nearest the centre of the middle column and turn it into the hero
     let best,bd=1e9;
