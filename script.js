@@ -1,8 +1,7 @@
 {
 /* ---------------------------------------------------------------
-   YOUR PHOTOS
    HERO  = the big photo the intro zooms into
-   WORKS = your pieces, shown in the intro and the Work grid.
+   WORKS = my pieces shown in the intro and the Work grid.
    To add a piece, copy a line and change the file name and text.
    `kind` is optional (e.g. 'Wheel thrown, celadon glaze').
 ---------------------------------------------------------------- */
@@ -17,7 +16,6 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- work grid ---------- */
 $('#tiles').innerHTML=WORKS.map((w,i)=>`<button class="tile" type="button" data-i="${i}" aria-label="View ${esc(w.title)}"><div class="ph"><img src="${esc(w.src)}" alt="${esc(w.title)}" loading="lazy"></div><b>${esc(w.title)}</b>${w.kind?`<small>${esc(w.kind)}</small>`:''}</button>`).join('');
-$('#count').textContent=WORKS.length+(WORKS.length===1?' piece':' pieces');
 
 const tileIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=(+e.target.dataset.i%4)*70+'ms';e.target.classList.add('in');tileIO.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.tile').forEach(t=>reduce?t.classList.add('in'):tileIO.observe(t));
@@ -49,16 +47,17 @@ function runIntro(){
   intro.insertAdjacentHTML('afterbegin',cols);
   document.body.style.overflow='hidden';
 
-  // load the hero photo now, and only zoom once it's ready
+  // Timing (whole intro is under 3 seconds):
+  // 1s stream → 0.3s fade others → 1s zoom → 0.3s fade out
   const pre=new Image();pre.src=HERO;
-  const ready=pre.decode().catch(()=>{});
-  setTimeout(()=>ready.then(focus),2600);
+  let heroReady=false;pre.decode().then(()=>heroReady=true).catch(()=>{});
+  setTimeout(focus,1000);
 
   function focus(){
     const midCol=intro.querySelectorAll('.col')[2];
     const cy=innerHeight/2;let best,bd=1e9;
     midCol.querySelectorAll('img').forEach(im=>{const r=im.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-cy);if(d<bd){bd=d;best=im}});
-    best.classList.add('pick');best.src=HERO;
+    best.classList.add('pick');if(heroReady)best.src=HERO;
     intro.querySelectorAll('.col').forEach(c=>{const tr=getComputedStyle(c).transform;c.style.animation='none';c.style.transform=tr});
     intro.classList.add('focus');
     setTimeout(()=>{
@@ -69,10 +68,10 @@ function runIntro(){
       const a=fly.animate([
         {left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'6px'},
         {left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px',borderRadius:'0px'}
-      ],{duration:1300,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
+      ],{duration:1000,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
       a.onfinish=()=>{intro.style.transition='none';intro.classList.add('gone');heroOn();document.body.style.overflow='';
-        fly.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}).onfinish=()=>{fly.remove();intro.remove()}};
-    },650);
+        fly.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).onfinish=()=>{fly.remove();intro.remove()}};
+    },300);
   }
 }
 
