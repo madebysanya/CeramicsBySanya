@@ -34,6 +34,8 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
 #introName{position:absolute;inset:0 0 auto;z-index:2;margin:0;padding:clamp(22px,4vh,40px) 16px clamp(60px,10vh,110px);text-align:center;color:#fff;font-weight:700;font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.02em;background:linear-gradient(180deg,#14100dee 35%,#14100d00);animation:nameIn .6s ease both;transition:opacity .3s ease}
 #intro.focus #introName{opacity:0}
 @keyframes nameIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+#introLoad{position:absolute;left:50%;top:50%;width:min(200px,50vw);height:2px;transform:translateX(-50%);background:#ffffff22;border-radius:2px;overflow:hidden}
+#introBar{width:0;height:100%;background:#fff;transition:width .3s ease}
 #fly{position:fixed;z-index:70;object-fit:cover;border-radius:6px;pointer-events:none}
 
 /* ============ HERO ============ */
