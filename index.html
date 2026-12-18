@@ -4,345 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ceramics by Sanya</title>
-<meta name="claude:search" content="A ceramicist's portfolio website. On landing, columns of pottery images stream past, then the camera pans into one piece that fills the screen; scrolling reveals a simple grid of work with a lightbox. Includes short About and Contact pages. Warm bone-white and deep clay tones with cobalt accents, like a gallery site for handmade ceramics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* Bone white ground, iron-oxide ink, cobalt accent (blue-and-white pottery) */
-:root{color-scheme:light dark;--bg:light-dark(#f5f2ed,#17120f);--ink:light-dark(#2a1f1a,#efe8e0);--soft:light-dark(#7b6d63,#a99a8e);--line:light-dark(#e2dbd2,#2f2621);--acc:light-dark(#2d47c4,#8aa0ff);--night:#14100d}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
-a{color:inherit}
-img{max-width:100%;display:block}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ============ NAV ============ -->
-<style>
-nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);color:#fff;transition:background .4s,color .4s,box-shadow .4s}
-nav.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(10px)}
-nav .brand{font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}
-nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:500;border-radius:999px}
-nav ul a[aria-current=page]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
-</style>
 <nav id="nav">
-  <a class="brand" href="#work">Ceramics by Sanya</a>
+  <a class="brand" href="index.html">Ceramics by Sanya</a>
   <ul>
-    <li><a href="#work" data-v="home">Work</a></li>
-    <li><a href="#about" data-v="about">About me</a></li>
-    <li><a href="#contact" data-v="contact">Contact me</a></li>
+    <li><a href="index.html#grid" aria-current="page">Work</a></li>
+    <li><a href="about.html">About me</a></li>
+    <li><a href="contact.html">Contact me</a></li>
   </ul>
 </nav>
 
-<!-- ============ INTRO (the magic) ============ -->
-<style>
-#intro{position:fixed;inset:0;z-index:60;background:var(--night);overflow:hidden;display:flex;gap:14px;justify-content:center;padding-inline:14px;transition:opacity .7s ease}
-#intro.gone{opacity:0;pointer-events:none}
-#intro .col{flex:0 0 clamp(150px,19vw,260px);display:flex;flex-direction:column;gap:14px;animation:up 9s linear infinite;will-change:transform}
-#intro .col:nth-child(even){animation-name:down}
-#intro .col:nth-child(1),#intro .col:nth-child(5){animation-duration:5s}
-#intro .col img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;transition:opacity .6s ease,transform .6s ease}
-#intro.focus .col img:not(.pick){opacity:0;transform:scale(.94)}
-@keyframes up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@keyframes down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
-@media(max-width:700px){#intro .col:nth-child(1),#intro .col:nth-child(5){display:none}#intro .col{flex-basis:31vw}}
-#introName{position:absolute;inset:0 0 auto;z-index:2;margin:0;padding:clamp(22px,4vh,40px) 16px clamp(60px,10vh,110px);text-align:center;color:#fff;font-weight:700;font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.02em;background:linear-gradient(180deg,#14100dee 35%,#14100d00);animation:nameIn 1s ease both;transition:opacity .5s ease}
-#intro.focus #introName{opacity:0}
-@keyframes nameIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
-#fly{position:fixed;z-index:70;object-fit:cover;border-radius:6px;pointer-events:none}
-</style>
+<!-- Intro animation (built by script.js) -->
 <div id="intro" aria-hidden="true"><p id="introName">Ceramics by Sanya</p></div>
 
 <main>
-<!-- ============ HOME ============ -->
-<section id="home" class="view">
-  <style>
-  #hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:var(--night)}
-  #hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 40%}
-  #hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#0008)}
-  #hero .cap{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(28px,7vh,72px);color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-  #hero h1{font-size:clamp(40px,8.5vw,112px);letter-spacing:-.02em;opacity:0;transform:translateY(24px);transition:opacity 1s ease .1s,transform 1s ease .1s}
-  #hero p{margin:10px 0 0;font-size:17px;max-width:34ch;opacity:0;transition:opacity 1s ease .5s}
-  #hero .cue{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#fff;text-decoration:none;font-weight:500;opacity:0;transition:opacity 1s ease .8s}
-  #hero .cue span{width:1px;height:38px;background:#fff;transform-origin:top;animation:drip 1.8s ease-in-out infinite}
-  @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-  #hero.on h1{opacity:1;transform:none}#hero.on p,#hero.on .cue{opacity:1}
-  </style>
   <div id="hero">
-    <img id="heroImg" alt="">
+    <img id="heroImg" alt="Ceramics by Sanya">
     <div class="shade"></div>
     <div class="cap">
       <div>
         <h1>Ceramics<br>by Sanya</h1>
-        <p id="heroTitle">Wheel thrown and Handbuilt small batch Ceramics</p>
+        <p>Wheel thrown and Handbuilt small batch Ceramics</p>
       </div>
       <a class="cue" href="#grid"><span></span>Scroll to see some of my work</a>
     </div>
   </div>
 
-  <style>
-  #grid{padding-block:clamp(48px,8vw,110px)}
-  #grid header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,44px)}
-  #grid h2{font-size:clamp(32px,5vw,52px)}
-  #grid header p{margin:0;color:var(--soft)}
-  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(14px,2vw,26px)}
-  .tile{all:unset;display:block;cursor:zoom-in}
-  .tile .ph{overflow:hidden;border-radius:6px;background:var(--line)}
-  .tile img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-  .tile:hover img,.tile:focus-visible img{transform:scale(1.045)}
-  .tile:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
-  .tile b{display:block;margin-top:12px;font-weight:600}
-  .tile small{display:block;color:var(--soft);font-size:14px}
-  .tile{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
-  .tile.in{opacity:1;transform:none}
-  .note{margin-top:36px;color:var(--soft);font-size:13px}
-  </style>
   <section id="grid" class="wrap" aria-labelledby="gridH">
     <header><h2 id="gridH">Work</h2><p id="count"></p></header>
     <div class="tiles" id="tiles"></div>
-    
   </section>
-</section>
-
-<!-- ============ ABOUT ============ -->
-<section id="about" class="view" hidden>
-  <style>
-  .page{min-height:100svh;padding-top:120px;padding-bottom:80px}
-  .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,90px);align-items:center}
-  .split img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
-  .page h2{font-size:clamp(40px,6vw,52px);margin-bottom:22px}
-  .page p{max-width:60ch;font-size:17px}
-  .page .soft{color:var(--soft);font-size:13px}
-  @media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.split img{max-height:60vh}}
-  </style>
-  <div class="page wrap split">
-    <img id="aboutImg" alt="A handbuilt vessel">
-    <div>
-      <h2>About me</h2>
-      <p>I'm Sanya and I make ceramics in Mumbai, India. Everything here is made by hand which means each piece keeps the marks of how it was made.</p>
-      <p>I'm drawn to useful forms: bowls you reach for every day, jars that sit well on a shelf, and glazes that change with the light.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section id="contact" class="view" hidden>
-  <style>
-  .links{list-style:none;padding:0;margin:34px 0 0;border-top:1px solid var(--line)}
-  .links li{border-bottom:1px solid var(--line)}
-  .links a,.links div{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;min-height:64px;padding:12px 0;text-decoration:none;font-size:clamp(18px,2.4vw,24px);font-family:Manrope,system-ui,sans-serif}
-  .links span{font-family:Manrope,sans-serif;font-size:15px;color:var(--soft);overflow-wrap:anywhere}
-  .links a:hover{color:var(--acc)}
-  </style>
-  <div class="page wrap split">
-    <div>
-      <h2>Contact me</h2>
-      <p>For commissions, questions about a piece, or just to say hello.</p>
-      <ul class="links">
-        <li><div>Email <span>ceramicsbysanya@gmail.com</span></div></li>
-        <!--<li><div>Instagram <span>Add your handle</span></div></li>-->
-        <li><a href="https://www.behance.net/gallery/228938015/Pottery-Portfolio">Behance <span>Pottery portfolio ↗</span></a></li>
-      </ul>
-    </div>
-    <img id="contactImg" alt="A handbuilt jar">
-  </div>
-</section>
 </main>
 
-<!-- ============ FOOTER ============ -->
-<style>
-footer{border-top:1px solid var(--line);padding-block:28px;color:var(--soft);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer a{text-decoration:none}footer a:hover{color:var(--ink)}
-</style>
-<footer><div class="wrap"><span>© Ceramics by Sanya</span><span><a href="#about">About me</a> · <a href="#contact">Contact me</a></span></div></footer>
+<footer><div class="wrap"><span>© Ceramics by Sanya</span><span><a href="about.html">About me</a> · <a href="contact.html">Contact me</a></span></div></footer>
 
-<!-- ============ LIGHTBOX ============ -->
-<style>
-#lb{position:fixed;inset:0;z-index:80;background:#120e0bf2;display:grid;grid-template-rows:1fr auto;place-items:center;padding:64px 16px 20px;color:#fff;opacity:0;pointer-events:none;transition:opacity .35s}
-#lb.open{opacity:1;pointer-events:auto}
-#lb img{max-height:calc(100svh - 170px);width:auto;border-radius:6px}
-#lb .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;padding-top:14px}
-#lb button{min-width:44px;min-height:44px;border:1px solid #ffffff44;border-radius:999px;background:none;padding:0 16px}
-#lb .x{position:absolute;top:14px;right:16px}
-#lbCap{min-width:200px;text-align:center}
-#lbCap small{display:block;color:#ffffffaa}
-</style>
+<!-- Lightbox -->
 <div id="lb" role="dialog" aria-modal="true" aria-label="Piece viewer">
   <button class="x" id="lbX" type="button" aria-label="Close">✕</button>
   <img id="lbImg" alt="">
   <div class="bar"><button id="lbP" type="button" aria-label="Previous piece">←</button><div id="lbCap"></div><button id="lbN" type="button" aria-label="Next piece">→</button></div>
 </div>
 
-<script>
-{
-/* ---------------------------------------------------------------
-   WORKS — your pieces. To use real photos, replace `src: draw(...)`
-   with a path or URL, e.g. src: 'images/blue-jar.jpg'
----------------------------------------------------------------- */
-
-// Placeholder pot drawings (side light from the left, soft cast shadow)
-const SHAPES={
-  bowl:[[0,1],[.25,.97],[.6,.78],[.9,.42],[1,.36]],
-  jar:[[0,.46],[.06,.44],[.12,.6],[.4,.9],[.75,.76],[1,.5]],
-  vase:[[0,.24],[.08,.2],[.3,.24],[.55,.66],[.8,.7],[1,.42]],
-  cup:[[0,.62],[.4,.6],[.85,.54],[1,.5]],
-  bottle:[[0,.14],[.2,.13],[.38,.2],[.6,.72],[.85,.74],[1,.5]],
-  moon:[[0,.3],[.07,.28],[.15,.62],[.5,.96],[.85,.62],[1,.3]],
-  planter:[[0,.82],[.08,.8],[.9,.66],[1,.64]],
-  pitcher:[[0,.5],[.15,.38],[.45,.58],[.8,.72],[1,.56]]
-};
-const GLAZE={
-  cobalt:['#2d47c4','#7d92ee','#152264'],tin:['#ece7dd','#ffffff','#b7ad9e'],ash:['#8c7a62','#bfae94','#4e4234'],
-  oat:['#d9c8a8','#f1e6cf','#a38f6d'],tenmoku:['#3b2418','#7a4b30','#150c07'],clay:['#b8643f','#de9470','#6e3720'],
-  sea:['#5f9aa6','#a8d1d6','#2f5a62'],black:['#2b2b2d','#57575a','#0f0f10'],blush:['#e3b1a6','#f6d6cd','#a97366']
-};
-function draw(shape,glaze,bg,h=1,speck=false,seed=1){
-  const p=SHAPES[shape],[b,l,d]=GLAZE[glaze],cx=200,W=150*(shape==='bowl'?1.05:.9),top=420-300*h,H=420-top;
-  const pts=p.map(([y,w])=>[w*W,top+y*H]);
-  const R=pts.map(([w,y])=>[cx+w,y]),L=pts.map(([w,y])=>[cx-w,y]).reverse();
-  const sm=a=>a.map((q,i)=>i?`Q${a[i-1][0].toFixed(1)} ${a[i-1][1].toFixed(1)} ${((a[i-1][0]+q[0])/2).toFixed(1)} ${((a[i-1][1]+q[1])/2).toFixed(1)}`:'').join(' ')+` L${a.at(-1)[0].toFixed(1)} ${a.at(-1)[1].toFixed(1)}`;
-  const path=`M${R[0][0]} ${R[0][1]} ${sm(R)} L${L[0][0]} ${L[0][1]} ${sm(L)} Z`;
-  const rw=pts[0][0],fw=pts.at(-1)[0];
-  let dots='';if(speck){let s=seed;const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<90;i++)dots+=`<circle cx="${(cx-W+r()*2*W).toFixed(0)}" cy="${(top+r()*H).toFixed(0)}" r="${(r()*1.6+.5).toFixed(1)}" fill="#3a2a1d" opacity=".55"/>`}
-  const id='g'+seed;
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs>
-<linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${b}"/><stop offset=".28" stop-color="${l}"/><stop offset=".62" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></linearGradient>
-<linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient>
-<clipPath id="${id}c"><path d="${path}"/></clipPath></defs>
-<rect width="400" height="500" fill="url(#${id}b)"/><rect y="404" width="400" height="96" fill="${bg[1]}" opacity=".6"/>
-<ellipse cx="${cx+fw*.55}" cy="421" rx="${fw*1.5+30}" ry="11" fill="#000" opacity=".18"/>
-<path d="${path}" fill="url(#${id})"/>
-<g clip-path="url(#${id}c)">${dots}<rect x="${cx+W*.25}" y="0" width="${W}" height="500" fill="${d}" opacity=".22"/></g>
-<ellipse cx="${cx}" cy="${pts[0][1]}" rx="${rw}" ry="${Math.max(6,rw*.18)}" fill="${d}"/>
-<ellipse cx="${cx}" cy="${pts[0][1]-1}" rx="${rw}" ry="${Math.max(6,rw*.18)}" fill="none" stroke="${l}" stroke-width="2.5" opacity=".9"/>
-</svg>`;
-  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-}
-const BG={bone:['#efe9e1','#d8cec2'],sand:['#e6d6bf','#c9b394'],slate:['#5c6166','#3e4246'],clay:['#c98a68','#a5694b'],sky:['#cfd8e3','#a9b6c6'],ink:['#2b2420','#1a1512'],rose:['#ead1c8','#cfaea2']};
-const HERO='hero.png';
-const WORKS=[
-  {title:'Moon jar',kind:'Coil built, cobalt glaze',src:draw('moon','cobalt',BG.bone,1,false,1)},
-  {title:'Speckled bowl',kind:'Pinched, oat glaze',src:draw('bowl','oat',BG.slate,.55,true,2)},
-  {title:'Tall bottle',kind:'Coil built, tenmoku',src:draw('bottle','tenmoku',BG.sand,1.05,false,3)},
-  {title:'Everyday cup',kind:'Slab built, tin white',src:draw('cup','tin',BG.clay,.6,false,4)},
-  {title:'Shoulder vase',kind:'Coil built, sea glaze',src:draw('vase','sea',BG.bone,1,false,5)},
-  {title:'Planter',kind:'Slab built, raw terracotta',src:draw('planter','clay',BG.sky,.62,false,6)},
-  {title:'Storage jar',kind:'Coil built, ash glaze',src:draw('jar','ash',BG.rose,.85,true,7)},
-  {title:'Small pitcher',kind:'Pinched and coiled, blush',src:draw('pitcher','blush',BG.ink,.8,false,8)},
-  {title:'Serving bowl',kind:'Pinched, cobalt glaze',src:draw('bowl','cobalt',BG.sand,.5,false,9)},
-  {title:'Matte bottle',kind:'Coil built, satin black',src:draw('bottle','black',BG.bone,.95,false,10)},
-  {title:'Round jar',kind:'Coil built, oat glaze',src:draw('jar','oat',BG.clay,.8,true,11)},
-  {title:'Bud vase',kind:'Pinched, tin white',src:draw('vase','tin',BG.slate,.75,false,12)}
-];
-
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- grid ---------- */
-$('#tiles').innerHTML=WORKS.map((w,i)=>`<button class="tile" type="button" data-i="${i}" aria-label="View ${esc(w.title)}"><div class="ph"><img src="${w.src}" alt="${esc(w.title)}" loading="lazy"></div><b>${esc(w.title)}</b><small>${esc(w.kind)}</small></button>`).join('');
-$('#count').textContent=WORKS.length+' pieces';
-$('#aboutImg').src=WORKS[4].src;$('#contactImg').src=WORKS[6].src;
-
-const tileIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=(+e.target.dataset.i%4)*70+'ms';e.target.classList.add('in');tileIO.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.tile').forEach(t=>reduce?t.classList.add('in'):tileIO.observe(t));
-
-/* ---------- hero ---------- */
-let heroIdx=0;
-function setHero(i){heroIdx=i;$('#heroImg').src=HERO;$('#heroImg').alt='Ceramics by Sanya';}
-function heroOn(){$('#hero').classList.add('on')}
-setHero(0);
-
-/* ---------- nav + scroll ---------- */
-const nav=$('#nav');
-let view='home';
-function onScroll(){
-  const y=scrollY,h=innerHeight;
-  nav.classList.toggle('solid',view!=='home'||y>h*.8);
-  if(view==='home'&&!reduce&&y<h){$('#heroImg').style.transform=`scale(${1+y/h*.12}) translateY(${y*.25}px)`}
-}
-addEventListener('scroll',onScroll,{passive:true});
-
-/* ---------- routing: #work (home), #about, #contact ---------- */
-function route(){
-  const h=location.hash.slice(1);
-  const v=h==='about'||h==='contact'?h:'home';
-  const changed=v!==view;view=v;
-  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!==v);
-  document.querySelectorAll('nav ul a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(changed&&v!=='home')scrollTo({top:0,behavior:'instant'});
-  if(v==='home'&&h==='grid')$('#grid').scrollIntoView();
-  onScroll();
-}
-addEventListener('hashchange',route);
-
-/* ---------- intro: stream → focus → pan into hero ---------- */
-const intro=$('#intro');
-function finishIntro(){intro.classList.add('gone');heroOn();document.body.style.overflow='';setTimeout(()=>intro.remove(),800);}
-function runIntro(){
-  const n=5,order=[...WORKS.keys()];
-  const cols=Array.from({length:n},(_,c)=>{
-    const seq=order.map((_,k)=>order[(k*3+c*5)%order.length]).slice(0,7);
-    const html=seq.map(i=>`<img src="${WORKS[i].src}" data-i="${i}" alt="">`).join('');
-    return `<div class="col">${html}${html}</div>`;
-  }).join('');
-  intro.insertAdjacentHTML('afterbegin',cols);
-  document.body.style.overflow='hidden';
-  let done=false;
-  const pre=new Image();pre.src=HERO;
-  const ready=pre.decode().catch(()=>{});
-  const t=setTimeout(()=>ready.then(focus),2600);
-  function focus(){
-    if(done)return;done=true;
-    const midCol=intro.querySelectorAll('.col')[2];
-    const cy=innerHeight/2;let best,bd=1e9;
-    midCol.querySelectorAll('img').forEach(im=>{const r=im.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-cy);if(d<bd){bd=d;best=im}});
-    const i=+best.dataset.i;setHero(i);
-    best.classList.add('pick');best.src=HERO;
-    intro.querySelectorAll('.col').forEach(c=>{const tr=getComputedStyle(c).transform;c.style.animation='none';c.style.transform=tr});
-    intro.classList.add('focus');
-    setTimeout(()=>{
-      const r=best.getBoundingClientRect();
-      const fly=best.cloneNode();fly.id='fly';
-      Object.assign(fly.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
-      document.body.append(fly);best.style.opacity=0;
-      const a=fly.animate([
-        {left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'6px'},
-        {left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px',borderRadius:'0px'}
-      ],{duration:1300,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
-      a.onfinish=()=>{intro.style.transition='none';intro.classList.add('gone');heroOn();document.body.style.overflow='';
-        fly.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}).onfinish=()=>{fly.remove();intro.remove()}};
-    },650);
-  }
-}
-
-/* ---------- lightbox ---------- */
-const lb=$('#lb');let cur=0,lastFocus=null;
-function show(i){cur=(i+WORKS.length)%WORKS.length;const w=WORKS[cur];$('#lbImg').src=w.src;$('#lbImg').alt=w.title;
-  $('#lbCap').innerHTML=`${esc(w.title)}<small>${esc(w.kind)} · ${cur+1} of ${WORKS.length}</small>`}
-function openLb(i){lastFocus=document.activeElement;show(i);lb.classList.add('open');document.body.style.overflow='hidden';$('#lbX').focus()}
-function closeLb(){lb.classList.remove('open');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
-$('#tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)openLb(+t.dataset.i)});
-$('#lbX').onclick=closeLb;$('#lbP').onclick=()=>show(cur-1);$('#lbN').onclick=()=>show(cur+1);
-lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
-addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
-
-/* ---------- start ---------- */
-route();
-if(view==='home'&&!reduce)runIntro();else{intro.remove();heroOn()}
-}
-</script>
+<script src="script.js"></script>
 </body>
 </html>
