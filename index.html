@@ -85,7 +85,7 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
     <div class="cap">
       <div>
         <h1>Ceramics<br>by Sanya</h1>
-        <p id="heroTitle">Wheel thrown and Handbuilt pieces from Bombay</p>
+        <p id="heroTitle">Wheel thrown and Handbuilt small batch Ceramics</p>
       </div>
       <a class="cue" href="#grid"><span></span>Scroll to see some of my work</a>
     </div>
@@ -130,7 +130,7 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
     <img id="aboutImg" alt="A handbuilt vessel">
     <div>
       <h2>About me</h2>
-      <p>I'm Sanya and I make ceramics by hand in Mumbai, India. Everything here is my by hand so each piece keeps the marks of how it was made.</p>
+      <p>I'm Sanya and I make ceramics in Mumbai, India. Everything here is made by hand which means each piece keeps the marks of how it was made.</p>
       <p>I'm drawn to useful forms: bowls you reach for every day, jars that sit well on a shelf, and glazes that change with the light.</p>
     </div>
   </div>
@@ -150,8 +150,8 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
       <h2>Contact me</h2>
       <p>For commissions, questions about a piece, or just to say hello.</p>
       <ul class="links">
-        <li><div>Email <span>Add your email address</span></div></li>
-        <li><div>Instagram <span>Add your handle</span></div></li>
+        <li><div>Email <span>ceramicsbysanya@gmail.com</span></div></li>
+        <!--<li><div>Instagram <span>Add your handle</span></div></li>-->
         <li><a href="https://www.behance.net/gallery/228938015/Pottery-Portfolio">Behance <span>Pottery portfolio ↗</span></a></li>
       </ul>
     </div>
@@ -301,7 +301,9 @@ function runIntro(){
   intro.insertAdjacentHTML('afterbegin',cols);
   document.body.style.overflow='hidden';
   let done=false;
-  const t=setTimeout(focus,2600);
+  const pre=new Image();pre.src=HERO;
+  const ready=pre.decode().catch(()=>{});
+  const t=setTimeout(()=>ready.then(focus),2600);
   function focus(){
     if(done)return;done=true;
     const midCol=intro.querySelectorAll('.col')[2];
