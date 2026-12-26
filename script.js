@@ -15,7 +15,6 @@ const nav=$('#nav');
 function onScroll(){
   const y=scrollY,h=innerHeight;
   nav.classList.toggle('solid',y>h*.8);
-  if(!reduce&&y<h)heroVid.style.transform=`scale(${1+y/h*.12}) translateY(${y*.25}px)`;
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
