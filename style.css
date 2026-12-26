@@ -12,7 +12,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* ============ NAV ============ */
-nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);color:#fff;transition:background .4s,color .4s,box-shadow .4s}
+nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);color:#2a1f1a;transition:background .4s,color .4s,box-shadow .4s}
 nav.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(10px)}
 nav .brand{font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}
 nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
@@ -31,22 +31,20 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
 @keyframes up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 @keyframes down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 @media(max-width:700px){#intro .col:nth-child(1),#intro .col:nth-child(5){display:none}#intro .col{flex-basis:31vw}}
-#introName{position:absolute;inset:0 0 auto;z-index:2;margin:0;padding:clamp(22px,4vh,40px) 16px clamp(60px,10vh,110px);text-align:center;color:#fff;font-weight:700;font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.02em;background:linear-gradient(180deg,#14100dee 35%,#14100d00);animation:nameIn .6s ease both;transition:opacity .6s ease}
+#introName{position:absolute;inset:0 0 auto;z-index:2;margin:0;padding:clamp(22px,4vh,40px) 16px clamp(60px,10vh,110px);text-align:center;color:#fff;font-weight:700;font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.02em;background:linear-gradient(180deg,#14100dee 35%,#14100d00);animation:nameIn .6s ease backwards;transition:opacity .6s ease}
 #intro.focus #introName{opacity:0}
 @keyframes nameIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
-#introLoad{position:absolute;left:50%;top:50%;width:min(200px,50vw);height:2px;transform:translateX(-50%);background:#ffffff22;border-radius:2px;overflow:hidden}
-#introBar{width:0;height:100%;background:#fff;transition:width .3s ease}
 #fly{position:fixed;z-index:70;object-fit:cover;pointer-events:none}
 
 /* ============ HERO ============ */
-#hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:var(--night)}
-#hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 40%}
-#hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#0008)}
-#hero .cap{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(28px,7vh,72px);color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+#hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#a69b95}
+#hero video{position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover;transform-origin:50% 40%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+#hero .cap{position:absolute;left:max(5vw,16px);top:50%;transform:translateY(-50%);max-width:46%;color:#2a1f1a;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+@media(max-width:760px){#hero video{width:100%;height:62%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}#hero .cap{top:auto;bottom:clamp(28px,6vh,56px);transform:none;max-width:none;right:max(5vw,16px)}}
 #hero h1{font-size:clamp(40px,8.5vw,112px);letter-spacing:-.02em;opacity:0;transform:translateY(24px);transition:opacity 1s ease .1s,transform 1s ease .1s}
 #hero p{margin:10px 0 0;font-size:17px;max-width:34ch;opacity:0;transition:opacity 1s ease .5s}
-#hero .cue{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#fff;text-decoration:none;font-weight:500;opacity:0;transition:opacity 1s ease .8s}
-#hero .cue span{width:1px;height:38px;background:#fff;transform-origin:top;animation:drip 1.8s ease-in-out infinite}
+#hero .cue{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#2a1f1a;text-decoration:none;font-weight:500;opacity:0;transition:opacity 1s ease .8s}
+#hero .cue span{width:1px;height:38px;background:#2a1f1a;transform-origin:top;animation:drip 1.8s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 #hero.on h1{opacity:1;transform:none}#hero.on p,#hero.on .cue{opacity:1}
 
