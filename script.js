@@ -1,8 +1,8 @@
 {
-// Everything reads from index.html: the hero photo and the photos in the Work grid.
+// Everything reads from index.html: the hero video and the photos in the Work grid.
 const $=s=>document.querySelector(s);
-const heroImg=$('#heroImg');
-const HERO=heroImg.getAttribute('src');
+const heroVid=$('#heroVid');
+const HERO=heroVid.getAttribute('poster'); // first frame of the video, used in the intro
 const tiles=[...document.querySelectorAll('.tile')];
 const works=tiles.map(t=>({src:t.querySelector('img').getAttribute('src'),title:t.querySelector('figcaption').textContent}));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,7 +16,7 @@ const nav=$('#nav');
 function onScroll(){
   const y=scrollY,h=innerHeight;
   nav.classList.toggle('solid',y>h*.8);
-  if(!reduce&&y<h)heroImg.style.transform=`scale(${1+y/h*.12}) translateY(${y*.25}px)`;
+  if(!reduce&&y<h)heroVid.style.transform=`scale(${1+y/h*.12}) translateY(${y*.25}px)`;
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
@@ -26,10 +26,11 @@ function heroOn(){$('#hero').classList.add('on')}
 function runIntro(){
   const pool=[HERO,...works.map(w=>w.src)];
   document.body.style.overflow='hidden';
-  // Wait until every photo is downloaded (max 8s) so the animation never shows blank tiles
-  const bar=$('#introBar');let n=0;
-  const loads=[...new Set(pool)].map(src=>{const im=new Image();im.src=src;return im.decode().catch(()=>{}).then(()=>{bar.style.width=(++n/new Set(pool).size*100)+'%'})});
-  Promise.race([Promise.all(loads),new Promise(r=>setTimeout(r,8000))]).then(()=>{bar.parentNode.remove();start(pool)});
+  // Give photos up to 1.5s to load, then start
+  // (photos that fail to load are left out of the animation)
+  const ok=new Set();
+  const loads=[...new Set(pool)].map(src=>{const im=new Image();im.src=src;return im.decode().then(()=>ok.add(src)).catch(()=>{})});
+  Promise.race([Promise.all(loads),new Promise(r=>setTimeout(r,1500))]).then(()=>{const p=pool.filter(s=>ok.has(s));start(p.length?p:[HERO])});
 }
 function start(pool){
   intro.insertAdjacentHTML('afterbegin',Array.from({length:5},(_,c)=>{
@@ -45,12 +46,13 @@ function start(pool){
     best.src=HERO;best.classList.add('pick');
     intro.querySelectorAll('.col').forEach(c=>{c.style.transform=getComputedStyle(c).transform;c.style.animation='none'});
     intro.classList.add('focus');
-    // the chosen tile simply grows to fill the screen
-    const r=best.getBoundingClientRect(),fly=best.cloneNode();fly.id='fly';
+    // the chosen tile grows into the video's spot while the dark intro fades to the clay background
+    const r=best.getBoundingClientRect(),v=heroVid.getBoundingClientRect(),fly=best.cloneNode();fly.id='fly';
+    intro.animate([{background:getComputedStyle(intro).backgroundColor},{background:'#a69b95'}],{duration:ZOOM,fill:'forwards'});
     document.body.append(fly);best.style.opacity=0;
     fly.animate([
       {left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'6px'},
-      {left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px',borderRadius:'0px'}
+      {left:v.left+'px',top:v.top+'px',width:v.width+'px',height:v.height+'px',borderRadius:'0px'}
     ],{duration:ZOOM,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).onfinish=()=>{
       heroOn();document.body.style.overflow='';intro.remove();
       fly.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}).onfinish=()=>fly.remove();
