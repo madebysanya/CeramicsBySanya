@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -21,12 +21,11 @@
 </nav>
 
 <!-- Intro animation (in script.js) -->
-<div id="intro" aria-hidden="true"><p id="introName">Ceramics by Sanya</p><div id="introLoad"><div id="introBar"></div></div></div>
+<div id="intro" aria-hidden="true"><p id="introName">Ceramics by Sanya</p></div>
 
 <main>
   <div id="hero">
-    <img id="heroImg" src="hero.jpeg" alt="Ceramics by Sanya">
-    <div class="shade"></div>
+    <video id="heroVid" src="hero-video.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline></video>
     <div class="cap">
       <div>
         <h1>Ceramics<br>by Sanya</h1>
@@ -57,6 +56,6 @@
   <div class="bar"><button id="lbP" type="button" aria-label="Previous piece">←</button><div id="lbCap"></div><button id="lbN" type="button" aria-label="Next piece">→</button></div>
 </div>
 
-<script src="script.js"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
