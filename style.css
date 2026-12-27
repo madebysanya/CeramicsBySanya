@@ -2,7 +2,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f5f2ed,#17120f);--ink:light-dark(#2a1f1a,#efe8e0);--soft:light-dark(#7b6d63,#a99a8e);--line:light-dark(#e2dbd2,#2f2621);--acc:light-dark(#2d47c4,#8aa0ff);--night:#14100d}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
 h1,h2,h3{font-weight:700;line-height:1.05;margin:0}
 a{color:inherit}
 img{max-width:100%;display:block}
