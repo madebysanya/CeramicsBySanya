@@ -57,23 +57,21 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
 .links a,.links div{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;min-height:64px;padding:12px 0;text-decoration:none;font-size:clamp(18px,2.4vw,24px)}
 .links span{font-size:15px;color:var(--soft);overflow-wrap:anywhere}
 .links a:hover{color:var(--acc)}
-.say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.say-l{padding:32px max(5vw,16px) 32px max(5vw,16px);border-right:1px solid var(--ink)}
-.say-r{padding:32px max(5vw,16px) 32px 32px}
-.say-l p{margin:0 0 20px;font-size:22px;line-height:1.4;max-width:30ch}
-.say-l .small{font-size:16px;color:var(--soft);margin:0 0 6px}
-.addr{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:20px;overflow-wrap:anywhere}
+.say{padding-block:clamp(36px,5vw,64px)}
+.say-line{margin:0 0 18px;font-size:22px}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:22px;font-size:18px;overflow-wrap:anywhere}
+.addr span{color:var(--soft)}
 .addr b{font-weight:600}
-.addr button{font:inherit;font-size:16px;font-weight:600;padding:6px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-.cform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 32px}
-.cform label{display:grid;gap:6px;font-size:16px;color:var(--soft)}
+.addr button{font:inherit;font-size:15px;font-weight:600;padding:4px 12px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.cform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 24px;max-width:640px}
+.cform label{display:grid;gap:2px;font-size:15px;color:var(--soft)}
 .cform .full{grid-column:1/-1}
-.cform input,.cform textarea{font:inherit;font-size:18px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:8px 0;min-height:44px}
+.cform input,.cform textarea{font:inherit;font-size:18px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:6px 0;min-height:40px}
 .cform textarea{resize:vertical}
 .cform input:focus,.cform textarea:focus{outline:none;border-bottom-width:2px}
-.cform button{justify-self:start;font:inherit;font-size:18px;font-weight:600;min-height:46px;padding:0 28px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.cform button{justify-self:start;font:inherit;font-size:17px;font-weight:600;min-height:42px;padding:0 24px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
 .sent{margin:0;font-size:20px}
-@media(max-width:760px){.say{grid-template-columns:minmax(0,1fr)}.say-l{border-right:0;border-bottom:1px solid var(--ink)}.say-r{padding:28px max(5vw,16px)}.cform{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cform{grid-template-columns:minmax(0,1fr)}}
 
 /* ============ FOOTER ============ */
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--soft);font-size:14px}
