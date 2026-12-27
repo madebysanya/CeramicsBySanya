@@ -37,10 +37,11 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
 #grid header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,44px)}
 #grid h2{font-size:clamp(32px,5vw,52px)}
 #grid header p{margin:0;color:var(--soft)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(14px,2vw,26px)}
-.tile{margin:0;cursor:zoom-in;opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.tiles{display:flex;flex-wrap:wrap;gap:clamp(10px,1.4vw,18px)}
+.tiles::after{content:"";flex-grow:999}
+.tile{margin:0;flex:1 1 300px;cursor:zoom-in;opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .tile.in{opacity:1;transform:none}
-.tile img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--line)}
+.tile img{width:100%;height:auto;display:block;border-radius:6px;background:var(--line)}
 .tile figcaption{margin-top:12px;font-weight:600}
 .tile:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
 
