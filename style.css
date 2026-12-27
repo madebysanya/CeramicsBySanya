@@ -57,6 +57,21 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
 .links a,.links div{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;min-height:64px;padding:12px 0;text-decoration:none;font-size:clamp(18px,2.4vw,24px)}
 .links span{font-size:15px;color:var(--soft);overflow-wrap:anywhere}
 .links a:hover{color:var(--acc)}
+.say{padding-block:clamp(48px,8vw,110px);border-top:1px solid var(--line)}
+.say h2{font-size:clamp(28px,3.6vw,44px);max-width:22ch}
+.say .cform,.say .direct{max-width:620px}
+.cform{display:grid;gap:6px;margin:28px 0 0;max-width:520px}
+.cform label{font-size:16px;font-weight:600;margin-top:10px}
+.cform input,.cform textarea{font:inherit;font-size:18px;color:var(--ink);background:transparent;border:1px solid var(--soft);border-radius:6px;padding:10px 12px;min-height:46px}
+.cform textarea{resize:vertical}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.cform button,.direct button{font:inherit;font-weight:600;border:1px solid var(--ink);border-radius:999px;cursor:pointer}
+.cform button{justify-self:start;margin-top:16px;min-height:46px;padding:0 26px;background:var(--ink);color:var(--bg);font-size:18px}
+.sent{margin-top:28px;font-size:19px}
+.direct{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:36px;padding:16px 0;border-top:1px solid var(--line);font-size:18px}
+.addr{display:inline-flex;align-items:center;gap:12px;overflow-wrap:anywhere}
+.addr b{font-weight:600}
+.direct button{min-height:40px;padding:0 16px;background:transparent;color:var(--ink);font-size:16px}
 
 /* ============ FOOTER ============ */
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--soft);font-size:14px}
