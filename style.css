@@ -39,10 +39,10 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
 #grid header p{margin:0;color:var(--soft)}
 .tiles{display:flex;flex-wrap:wrap;gap:clamp(10px,1.4vw,18px)}
 .tiles::after{content:"";flex-grow:999}
-.tile{margin:0;flex:1 1 300px;cursor:zoom-in;opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.tile{position:relative;margin:0;flex:1 1 300px;cursor:zoom-in;opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .tile.in{opacity:1;transform:none}
 .tile img{width:100%;height:auto;display:block;border-radius:6px;background:var(--line)}
-.tile figcaption{margin-top:12px;font-weight:600}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 18px 16px;border-radius:0 0 6px 6px;background:linear-gradient(180deg,#0000,#000a);color:#fff;font-weight:600;font-size:18px;letter-spacing:-.01em}
 .tile:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
 
 /* ============ ABOUT + CONTACT PAGES ============ */
