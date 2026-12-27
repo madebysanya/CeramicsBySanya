@@ -8,6 +8,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- grid: fade tiles in on scroll, click to open ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}));
+// Behance-style rows: each tile's width follows its photo's shape, so nothing gets cropped
+tiles.forEach(t=>{const im=t.querySelector('img');const fit=()=>{const r=im.naturalWidth/im.naturalHeight||1;t.style.flex=`${r} 1 ${r*240}px`};im.complete?fit():im.onload=fit});
 tiles.forEach((t,i)=>{t.tabIndex=0;t.onclick=()=>openLb(i);t.onkeydown=e=>{if(e.key==='Enter')openLb(i)};reduce?t.classList.add('in'):io.observe(t)});
 
 /* ---------- nav turns solid after the hero ---------- */
