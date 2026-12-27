@@ -44,27 +44,24 @@
       <figure class="tile"><img src="trinkets-plate.png" alt="Trinkets Plate"><figcaption>Trinkets Plate</figcaption></figure>
     </div>
   </section>
-  <section id="say" class="wrap say" aria-labelledby="sayH">
-    <h2 id="sayH">For commissions, questions about a piece, or just to say hello.</h2>
-
-    <!-- Messages are delivered to your email by FormSubmit (formsubmit.co) -->
-    <form class="cform" id="cform" action="https://formsubmit.co/ceramicsbysanya@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New message from Ceramics by Sanya">
-      <input type="hidden" name="_next" value="https://madebysanya.github.io/CeramicsBySanya/#sent">
-      <input type="text" name="_honey" style="display:none">
-      <label for="cf-name">Name</label>
-      <input id="cf-name" name="name" type="text" autocomplete="name" required>
-      <label for="cf-email">Email</label>
-      <input id="cf-email" name="email" type="email" autocomplete="email" required>
-      <label for="cf-msg">Message</label>
-      <textarea id="cf-msg" name="message" rows="5" required></textarea>
-      <button type="submit">Send message</button>
-    </form>
-    <p class="sent" id="sent" hidden>Thank you, your message has been sent. I'll get back to you soon.</p>
-
-    <div class="direct">
-      <span>Want to email me directly?</span>
-      <span class="addr"><b id="addr">ceramicsbysanya@gmail.com</b><button type="button" id="copy">Copy</button></span>
+  <section id="say" class="say" aria-label="Contact">
+    <div class="say-l">
+      <p>For commissions, questions about a piece, or just to say hello.</p>
+      <p class="small">Want to email me directly?</p>
+      <div class="addr"><b id="addr">ceramicsbysanya@gmail.com</b><button type="button" id="copy">Copy</button></div>
+    </div>
+    <div class="say-r">
+      <!-- Messages are delivered to your email by FormSubmit (formsubmit.co) -->
+      <form class="cform" id="cform" action="https://formsubmit.co/ceramicsbysanya@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from Ceramics by Sanya">
+        <input type="hidden" name="_next" value="https://madebysanya.github.io/CeramicsBySanya/#sent">
+        <input type="text" name="_honey" style="display:none">
+        <label>Name<input id="cf-name" name="name" type="text" autocomplete="name" required></label>
+        <label>Email<input id="cf-email" name="email" type="email" autocomplete="email" required></label>
+        <label class="full">Message<textarea id="cf-msg" name="message" rows="3" required></textarea></label>
+        <button type="submit">Send</button>
+      </form>
+      <p class="sent" id="sent" hidden>Thank you, your message has been sent. I'll get back to you soon.</p>
     </div>
   </section>
 </main>
