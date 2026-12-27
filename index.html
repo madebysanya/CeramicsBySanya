@@ -6,8 +6,8 @@
 <title>Ceramics by Sanya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -44,6 +44,29 @@
       <figure class="tile"><img src="trinkets-plate.png" alt="Trinkets Plate"><figcaption>Trinkets Plate</figcaption></figure>
     </div>
   </section>
+  <section id="say" class="wrap say" aria-labelledby="sayH">
+    <h2 id="sayH">For commissions, questions about a piece, or just to say hello.</h2>
+
+    <!-- Messages are delivered to your email by FormSubmit (formsubmit.co) -->
+    <form class="cform" id="cform" action="https://formsubmit.co/ceramicsbysanya@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New message from Ceramics by Sanya">
+      <input type="hidden" name="_next" value="https://madebysanya.github.io/CeramicsBySanya/#sent">
+      <input type="text" name="_honey" style="display:none">
+      <label for="cf-name">Name</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required>
+      <label for="cf-email">Email</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required>
+      <label for="cf-msg">Message</label>
+      <textarea id="cf-msg" name="message" rows="5" required></textarea>
+      <button type="submit">Send message</button>
+    </form>
+    <p class="sent" id="sent" hidden>Thank you, your message has been sent. I'll get back to you soon.</p>
+
+    <div class="direct">
+      <span>Want to email me directly?</span>
+      <span class="addr"><b id="addr">ceramicsbysanya@gmail.com</b><button type="button" id="copy">Copy</button></span>
+    </div>
+  </section>
 </main>
 
 <footer><div class="wrap"><span>© Ceramics by Sanya</span><span><a href="about.html">About me</a> · <a href="contact.html">Contact me</a></span></div></footer>
@@ -55,6 +78,15 @@
   <div class="bar"><button id="lbP" type="button" aria-label="Previous piece">←</button><div id="lbCap"></div><button id="lbN" type="button" aria-label="Next piece">→</button></div>
 </div>
 
+<script>
+{
+  if(location.hash==='#sent'){document.getElementById('sent').hidden=false;document.getElementById('cform').hidden=true;document.getElementById('say').scrollIntoView()}
+  const btn=document.getElementById('copy');
+  btn.onclick=()=>navigator.clipboard.writeText(document.getElementById('addr').textContent)
+    .then(()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1800)})
+    .catch(()=>{btn.textContent='Select and copy'});
+}
+</script>
 <script src="script.js?v=9"></script>
 </body>
 </html>
