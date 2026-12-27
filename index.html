@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -17,6 +17,7 @@
     <li><a href="index.html#grid">Work</a></li>
     <li><a href="about.html">About me</a></li>
     <li><a href="contact.html">Contact me</a></li>
+    <li><a href="https://claytime.art/" target="_blank" rel="noopener">Claytime ↗</a></li>
   </ul>
 </nav>
 
@@ -44,24 +45,39 @@
       <figure class="tile"><img src="trinkets-plate.png" alt="Trinkets Plate"><figcaption>Trinkets Plate</figcaption></figure>
     </div>
   </section>
+
+  <section class="wrap ctband" aria-labelledby="ctH">
+    <!-- stand-in card: replace with a screenshot of a real Claytime card, e.g. <img src="claytime-card.png" alt="A Claytime stat card"> -->
+    <div class="ctcard" aria-hidden="true"><span class="ct-h">CLAYTIME</span><span class="ct-t">Sunday throwing</span><span class="ct-g"><span><small>Time</small><b>2h 40m</b></span><span><small>Pieces</small><b>3</b></span><span><small>Clay</small><b>1.8 kg</b></span></span></div>
+    <div>
+      <h3 id="ctH">Made a pot today?</h3>
+      <p>Claytime turns your session into a Strava-style stat card for your Instagram Stories. Enter what you made and how long you worked.</p>
+      <a class="ctbtn" href="https://claytime.art/" target="_blank" rel="noopener">Try Claytime, it's free →</a>
+    </div>
+  </section>
+
   <section id="say" class="wrap say" aria-label="Contact">
-    <p class="say-line">For commissions, questions about a piece, or just to say hello.</p>
-    <!-- Messages are delivered to your email by FormSubmit (formsubmit.co) -->
-    <form class="cform" id="cform" action="https://formsubmit.co/ceramicsbysanya@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New message from Ceramics by Sanya">
-      <input type="hidden" name="_next" value="https://madebysanya.github.io/CeramicsBySanya/#sent">
-      <input type="text" name="_honey" style="display:none">
-      <label>Name<input id="cf-name" name="name" type="text" autocomplete="name" required></label>
-      <label>Email<input id="cf-email" name="email" type="email" autocomplete="email" required></label>
-      <label class="full">Message<textarea id="cf-msg" name="message" rows="2" required></textarea></label>
-      <button type="submit">Send</button>
-    </form>
-    <p class="sent" id="sent" hidden>Thank you, your message has been sent. I'll get back to you soon.</p>
-    <div class="addr"><span>Want to email me directly?</span><b id="addr">ceramicsbysanya@gmail.com</b><button type="button" id="copy">Copy</button></div>
+    <div class="say-l">
+      <p class="say-line">For commissions, questions about a piece, or just to say hello.</p>
+      <div class="addr"><span>Want to email me directly?</span><b id="addr">ceramicsbysanya@gmail.com</b><button type="button" id="copy">Copy</button></div>
+    </div>
+    <div class="say-r">
+      <!-- Messages are delivered to your email by FormSubmit (formsubmit.co) -->
+      <form class="cform" id="cform" action="https://formsubmit.co/ceramicsbysanya@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from Ceramics by Sanya">
+        <input type="hidden" name="_next" value="https://madebysanya.github.io/CeramicsBySanya/#sent">
+        <input type="text" name="_honey" style="display:none">
+        <label>Name<input id="cf-name" name="name" type="text" autocomplete="name" required></label>
+        <label>Email<input id="cf-email" name="email" type="email" autocomplete="email" required></label>
+        <label class="full">Message<textarea id="cf-msg" name="message" rows="2" required></textarea></label>
+        <button type="submit">Send</button>
+      </form>
+      <p class="sent" id="sent" hidden>Thank you, your message has been sent. I'll get back to you soon.</p>
+    </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span>© Ceramics by Sanya</span><span><a href="about.html">About me</a> · <a href="contact.html">Contact me</a></span></div></footer>
+<footer><div class="wrap"><span>© Ceramics by Sanya · <a href="https://madebysanya.github.io/" target="_blank" rel="noopener">Website made by Sanya</a></span><span><a href="about.html">About me</a> · <a href="contact.html">Contact me</a> · <a href="https://claytime.art/" target="_blank" rel="noopener">Claytime ↗</a></span></div></footer>
 
 <!-- Lightbox -->
 <div id="lb" role="dialog" aria-modal="true" aria-label="Piece viewer">
