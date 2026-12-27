@@ -57,13 +57,13 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
 .links a,.links div{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;min-height:64px;padding:12px 0;text-decoration:none;font-size:clamp(18px,2.4vw,24px)}
 .links span{font-size:15px;color:var(--soft);overflow-wrap:anywhere}
 .links a:hover{color:var(--acc)}
-.say{padding-block:clamp(36px,5vw,64px)}
-.say-line{margin:0 0 18px;font-size:22px}
-.addr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:22px;font-size:18px;overflow-wrap:anywhere}
+.say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start;padding-block:clamp(32px,4vw,48px)}
+.say-line{margin:0 0 12px;font-size:22px}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:18px;overflow-wrap:anywhere}
 .addr span{color:var(--soft)}
 .addr b{font-weight:600}
 .addr button{font:inherit;font-size:15px;font-weight:600;padding:4px 12px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-.cform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 24px;max-width:640px}
+.cform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 24px}
 .cform label{display:grid;gap:2px;font-size:15px;color:var(--soft)}
 .cform .full{grid-column:1/-1}
 .cform input,.cform textarea{font:inherit;font-size:18px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:6px 0;min-height:40px}
@@ -71,7 +71,18 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
 .cform input:focus,.cform textarea:focus{outline:none;border-bottom-width:2px}
 .cform button{justify-self:start;font:inherit;font-size:17px;font-weight:600;min-height:42px;padding:0 24px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
 .sent{margin:0;font-size:20px}
+@media(max-width:900px){.say{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cform{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ CLAYTIME BAND ============ */
+.ctband{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px 48px;align-items:center;padding-block:clamp(32px,4vw,48px);border-top:1px solid var(--line)}
+.ctband h3{font-size:34px;margin:0 0 10px;font-weight:600;line-height:1.1}
+.ctband p{font-size:19px;margin:0 0 20px;max-width:46ch}
+.ctbtn{display:inline-block;background:var(--ink);color:var(--bg);padding:10px 22px;font-size:17px;font-weight:600;text-decoration:none}
+.ctcard{background:#1f1a17;color:#f5f1eb;border-radius:12px;padding:18px;aspect-ratio:3/4;display:flex;flex-direction:column;gap:8px;font-family:system-ui,sans-serif}
+.ct-h{font-weight:800;letter-spacing:.12em;font-size:12px;color:#e5835a}.ct-t{font-size:20px;font-weight:700}
+.ct-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:auto}.ct-g small{display:block;font-size:11px;opacity:.7}.ct-g b{font-size:16px}
+@media(max-width:600px){.ctband{grid-template-columns:minmax(0,1fr)}.ctcard{max-width:220px}}
 
 /* ============ FOOTER ============ */
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--soft);font-size:14px}
